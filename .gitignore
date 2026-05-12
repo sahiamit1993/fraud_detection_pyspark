@@ -1,0 +1,49 @@
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual Environments ──────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── PySpark / Hadoop ─────────────────────────────────────────
+derby.log
+metastore_db/
+spark-warehouse/
+__pycache__/
+
+# ── Data (large files — do NOT commit to GitHub) ─────────────
+data/raw/*.csv
+data/raw/*.parquet
+data/processed/
+data/sample/
+
+# ── Outputs ───────────────────────────────────────────────────
+outputs/plots/*.png
+outputs/plots/*.html
+outputs/reports/*.pdf
+
+# ── IDE / OS ─────────────────────────────────────────────────
+.idea/
+.vscode/
+*.DS_Store
+.DS_Store
+Thumbs.db
+
+# ── Environment ───────────────────────────────────────────────
+.env
+*.log

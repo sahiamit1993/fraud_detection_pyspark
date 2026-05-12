@@ -1,0 +1,41 @@
+# ============================================================
+# Spark Configuration - Banking EDA Project
+# ============================================================
+
+spark:
+  app_name: "BankingFraudEDA"
+  master: "local[*]"                   # Use all CPU cores locally
+
+  # Memory Configuration
+  driver_memory: "4g"
+  executor_memory: "4g"
+  driver_max_result_size: "2g"
+
+  # Shuffle / Performance
+  sql_shuffle_partitions: "200"        # Default: 200; reduce for small data
+  adaptive_enabled: "true"            # Adaptive Query Execution (AQE)
+  adaptive_coalesce_enabled: "true"   # Auto-coalesce partitions
+  broadcast_threshold: "10MB"         # Tables < 10MB auto-broadcast in joins
+
+  # Parquet Optimization
+  parquet_mergeSchema: "false"
+  parquet_filterPushdown: "true"
+
+  # Logging
+  log_level: "WARN"                   # Suppress INFO noise
+
+# Data Paths
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  sample_data: "data/sample/"
+  outputs: "outputs/"
+
+# Dataset Info
+dataset:
+  name: "Credit Card Fraud Detection"
+  source: "Kaggle"
+  url: "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud"
+  filename: "creditcard.csv"
+  rows_approx: 284807
+  size_mb: 143
